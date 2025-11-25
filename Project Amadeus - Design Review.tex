@@ -1,0 +1,181 @@
+\documentclass[a4paper,12pt]{scrartcl}
+
+%============================================%============================================%============================================
+
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry} %margók
+%\usepackage{wrapfig}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[scaled]{helvet}   % Helvetica betütípus
+\renewcommand{\familydefault}{\sfdefault} 
+\usepackage[]{scrlayer-scrpage} %Fej/láblécek
+%headsepline,footsepline
+%\usepackage{float}
+
+\usepackage[backend=biber]{biblatex}
+\addbibresource{irodalom.bib}
+
+\clearpairofpagestyles    % mindent töröl
+%============================================%============================================%============================================
+
+\ihead{\textbf{Project Amadeus} | 2025 |\\Team Lyra | BME Suborbitals} % fejléc bal
+\chead{}% fejléc közép	
+\ohead{\includegraphics[width=0.35\textwidth]{bme-suborbitals-horizontal.png}}% fejléc jobb
+
+\ifoot{}			% lábléc bal
+\cfoot{\pagemark}			% lábléc közép
+\ofoot{}			% lábléc jobb
+
+
+% Minden bekezdésnél kikapcsolja a behúzást
+\setlength{\parindent}{0pt}
+
+%============================================%============================================%============================================
+
+\begin{document}
+	
+
+
+{\large BME Suborbitals | Team Lyra}\\
+{\Large \textbf{Project Amadeus} | Design Report} \\ \\
+\today
+
+
+	\noindent\rule{\textwidth}{0.4pt} \\
+	
+		This document presents the design and detailed engineering development of the \textit{Amadeus} rocket, developed by Team Lyra under the Project Firecracker programme.
+		
+		
+	
+	
+	\section{Outline}\noindent\rule{\textwidth}{0.4pt}\\ % vonal %============================================%============================================
+		
+		
+		The rocket will be powered by four D9-P motors provided by BME Suborbitals, arranged in a clustered configuration. The onboard structure consists of several main sections: propulsion, integratad payload, avionics and control section, a recovery module, and the nose cone.\par
+		In summary, the rocket’s primary sections are:
+		\begin{itemize}
+			\item Nose cone,
+			\item Recovery section,
+			\item Integrated avionics \& payload section,
+			\item Propulsion section.
+		\end{itemize}
+		
+		Key dimensions:
+		\begin{itemize}
+			\item Outer diameter: 53 [mm]
+			\item Total length: 750 [mm]
+			\subitem Nose cone length: 150 [mm]
+			\subitem Body length: 600 [mm]
+			
+			\item Estimated total mass: 1179 [g]
+			\subitem With no motors: 1071 [g]
+		\end{itemize}
+		
+		
+	\newpage
+	\section{Propulsion}
+	The Amadeus rocket will be powered by four D9-P rocket motors provided by the
+	BME Suborbitals team. Each D9-P is a solid rocket motor (SRB).
+	The main parameters of a single D9-P motor are summarized in the following table:
+	
+	\begin{table}[h!]
+		\centering
+		\caption{parameters of a single D9-P motor}
+		
+		\begin{tabular}{|p{7cm}|p{3cm}|}
+			\hline
+			Total impulse & 20.0 Ns  \\
+			\hline
+			Avarage thrust & 9 N  \\ \hline
+			Thrust duration & $\sim$ 2.1 s \\
+			\hline
+			Ignition type & Electric ignition \\ \hline
+			Delay & p (plugged)\\ \hline
+			Length & 70 mm \\ \hline
+			Diameter & 18 mm \\ \hline
+		\end{tabular}
+			\label{tab:d9p.par}
+	\end{table}
+	
+	\subsection*{Ignition}
+	For the Amadeus rocket, simultaneous ignition of all motors is critical to ensure
+	flight stability. To achieve this, an electrical ignition system using e-matches has been selected.\\
+	
+	A key consideration when clustering rocket motors is the launch
+	controller, which provides high current and voltage necessary to
+	reliably ignite all e-matches at the same moment. Commercial systems,
+	such as the Estes Pro Series II (powered by six 9V C-cells) or the GO BOX
+	(powered by a 12V automotive battery) are suitable examples of
+	controllers capable of delivering the required power.
+	
+	\subsubsection*{E-Match configuration:}
+	All e-matches will be connected in parallel to a common power source
+	within the launch controller. The igniters will be inserted into the motor
+	nozzles; the e-match diameter must be compatible with the nozzle,
+	and if coated igniters are used the coating thickness must also be
+	taken into account to ensure a proper fit.
+	
+	\newpage
+	\section{Structural}	%============================================%============================================
+		\noindent\rule{\textwidth}{0.4pt} % vonal
+		
+	\subsection*{Subsystem Layout}
+	
+	Alrendszerek elhelyezkedése, hogyan rögzítettük ezeket. Rajz stb.
+	
+	\subsection*{Nose cone \& fins}
+	
+	
+	\subsection*{Manufacturing considerations \& parameters}
+	
+	Választott anyagok, gyártástechnológiák és ezekkel kapcsolatos megfontolások
+	
+	
+	\newpage
+	\section{Avionics \& Payload} %============================================%============================================
+		\noindent\rule{\textwidth}{0.4pt} % vonal
+	
+	\subsection*{Appied sensors \& devices}
+	\subsection*{Reliable Estimation through Measurement Filtering} %============================================%============================================
+	
+	\subsubsection*{Moving Average} %============================================%============================================
+	
+	A simple moving average smooths measurement noise by averaging the last n data points.
+	However, increasing the averaging window (n) introduces delay - the filter reacts more slowly to changes.
+	Additionally, each data point is equally weighted (1/n), even though recent measurements typically represent the system’s current state more accurately.
+	
+	
+	\subsubsection*{The Low-Pass Filter} %============================================%============================================
+	A low-pass filter improves upon the moving average by allowing low-frequency (slow) variations to pass while attenuating high-frequency noise.
+	Unlike the moving average, it applies exponential weighting, giving greater importance to recent data while gradually reducing the influence of older samples. 
+	This technique also introduces delay, but inherently smaller than the moving average.
+	
+
+	
+	\subsubsection*{The Kalman Filter} %============================================%============================================
+	The Kalman filter can be viewed as a further generalization: it dynamically adjusts weighting based on estimated uncertainty and system dynamics, providing optimal estimation in the presence of noise.
+	Additional advantages of the Kalman filter include the ability to estimate quantities of different dimensions from the available measurement data (for example, deriving altitude from pressure and acceleration). Hence, it can process multiple measurement inputs simultaneously, combining them into a single, more accurate state estimate. 
+	
+	\newpage
+	\section{Recovery}
+	
+	\subsection*{Separation}
+	The motors do not contain integrated separation charges (hence
+	“plugged”), so any separation devices must be triggered separately,
+	ignited by an e-match.
+
+		
+	
+	\subsection*{Parachute considerations \& parameters}
+	
+	This section summarizes the parachute parameters, including material, diameter, and target descent velocity.
+	
+	\section{Validation calculations \& simulations}
+	This section presents the validation calculations and simulations used to verify the rocket’s design and predicted flight performance.
+	
+	
+	\newpage
+	\printbibliography
+	
+\end{document}

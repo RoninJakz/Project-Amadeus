@@ -1,0 +1,12 @@
+
+#ignore following file types
+
+*.log
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.pdf
+*.run.xml
+*.synctex.gz
+*.toc
